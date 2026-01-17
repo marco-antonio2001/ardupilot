@@ -34,7 +34,7 @@ class Board(object):
             self.toolchain = SITL_toolchain[name]
 
 
-def in_boardlist(boards : Collection[str], board : str) -> bool:
+def in_boardlist(boards: Collection[str], board: str) -> bool:
     '''return true if board is in a collection of wildcard patterns'''
     for pattern in boards:
         if fnmatch.fnmatch(board, pattern):
@@ -51,13 +51,10 @@ class BoardList(object):
         # hwdef directories!
         found = False
         for relpath_bit in [
-                os.path.join("..", "..", "libraries"),
-                'libraries',
+            os.path.join("..", "..", "libraries"),
+            'libraries',
         ]:
-            probe = os.path.join(
-                os.path.dirname(os.path.realpath(__file__)),
-                relpath_bit, "AP_HAL_ChibiOS", "hwdef"
-            )
+            probe = os.path.join(os.path.dirname(os.path.realpath(__file__)), relpath_bit, "AP_HAL_ChibiOS", "hwdef")
             if os.path.exists(probe):
                 found = True
                 break
@@ -65,13 +62,10 @@ class BoardList(object):
         if not found:
             raise ValueError("Did not find hwdef_dir")
 
-        realpath = os.path.join(
-            os.path.dirname(os.path.realpath(__file__)),
-            relpath_bit
-        )
+        realpath = os.path.join(os.path.dirname(os.path.realpath(__file__)), relpath_bit)
 
         self.hwdef_dir = []
-        for haldir in 'AP_HAL_ChibiOS', 'AP_HAL_Linux', 'AP_HAL_ESP32':
+        for haldir in 'AP_HAL_ChibiOS', 'AP_HAL_Linux', 'AP_HAL_ESP32', "AP_HAL_BVF":
             self.hwdef_dir.append(os.path.join(realpath, haldir, "hwdef"))
 
     def __init__(self):
@@ -120,9 +114,7 @@ class BoardList(object):
                     if mname.lower() == 'none':
                         board.autobuild_targets = []
                     else:
-                        board.autobuild_targets = [
-                            x.rstrip().lstrip().lower() for x in mname.split(",")
-                        ]
+                        board.autobuild_targets = [x.rstrip().lstrip().lower() for x in mname.split(",")]
 
                 m = re.match(r"\s*env\s*TOOLCHAIN\s*([-\w]+)\s*", line)
                 if m is not None:
@@ -139,6 +131,8 @@ class BoardList(object):
                     board.toolchain = 'arm-none-eabi'
                 elif "ESP32" in hwdef_dir:
                     board.toolchain = 'xtensa-esp32-elf'
+                elif "BVF" in hwdef_dir:
+                    board.toolchain = 'riscv-none-elf'
                 else:
                     raise ValueError(f"Unable to determine toolchain for {adir}")
 
@@ -154,7 +148,7 @@ class BoardList(object):
                 ret += [line]
         return ret
 
-    def find_autobuild_boards(self, build_target=None, skip : Collection[str] = None):
+    def find_autobuild_boards(self, build_target=None, skip: Collection[str] = None):
         ret = []
         for board in self.boards:
             if board.is_ap_periph:
@@ -170,16 +164,12 @@ class BoardList(object):
                 # IOMCU:
                 "iomcu",
                 'iomcu_f103_8MHz',
-
                 # bdshot
                 "fmuv3-bdshot",
-
                 # renamed to KakuteH7Mini-Nand
                 "KakuteH7Miniv2",
-
                 # renamed to AtomRCF405NAVI
                 "AtomRCF405"
-
                 # other
                 "crazyflie2",
                 "CubeOrange-joey",
@@ -192,7 +182,7 @@ class BoardList(object):
                 "*-ODID-heli",
             ]
 
-        ret = filter(lambda x : not in_boardlist(skip, x), ret)
+        ret = filter(lambda x: not in_boardlist(skip, x), ret)
 
         # if the caller has supplied a vehicle to limit to then we do that here:
         if build_target is not None:
@@ -209,7 +199,7 @@ class BoardList(object):
 
         return sorted(list(ret))
 
-    def find_ap_periph_boards(self, skip : Collection[str] = None):
+    def find_ap_periph_boards(self, skip: Collection[str] = None):
         if skip is None:
             skip = [
                 "CubeOrange-periph-heavy",
@@ -232,6 +222,7 @@ AP_PERIPH_BOARDS = BoardList().find_ap_periph_boards()
 
 if __name__ == '__main__':
     import argparse
+
     parser = argparse.ArgumentParser(description='list boards to build')
 
     parser.add_argument('target')

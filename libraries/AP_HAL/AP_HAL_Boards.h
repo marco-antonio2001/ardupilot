@@ -16,6 +16,7 @@
 // #define HAL_BOARD_F4LIGHT  11 // reserved
 #define HAL_BOARD_ESP32	   12
 #define HAL_BOARD_QURT     13
+#define HAL_BOARD_BVF	   14
 #define HAL_BOARD_EMPTY    99
 // @LoggerEnumEnd
 
@@ -78,6 +79,8 @@
 #define HAL_BOARD_SUBTYPE_ESP32_IMU_MODULE_V11  6010
 // @LoggerEnumEnd
 
+#define HAL_BOARD_SUBTYPE_BVF                   7000
+
 /* InertialSensor driver types */
 #define HAL_INS_NONE         0
 #define HAL_INS_MPU60XX_SPI  2
@@ -138,8 +141,10 @@
 	#include <AP_HAL/board/chibios.h>
 #elif CONFIG_HAL_BOARD == HAL_BOARD_ESP32
     #include <AP_HAL/board/esp32.h>
-#elif CONFIG_HAL_BOARD == HAL_BOARD_QURT
-    #include <AP_HAL/board/qurt.h>
+#elif CONFIG_HAL_BOARD == HAL_BOARD_BVF
+    #include <AP_HAL/board/bvf.h>
+#elif CONFIG_HAL_BOARD == HAL_BOARD_ESP32
+    #include <AP_HAL/board/esp32.h>
 #else
 #error "Unknown CONFIG_HAL_BOARD type"
 #endif

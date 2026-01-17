@@ -8,10 +8,11 @@
 bool AP_HAL::Storage::erase(void)
 {
     uint8_t blk[16] {};
-    uint32_t ofs;
+    uint16_t ofs;
     for (ofs=0; ofs<HAL_STORAGE_SIZE; ofs += sizeof(blk)) {
-        uint32_t n = MIN(sizeof(blk), HAL_STORAGE_SIZE - ofs);
-        write_block(ofs, blk, n);
+        //size_t n = MIN(sizeof(blk), HAL_STORAGE_SIZE - ofs);
+        //write_block(ofs, blk, n);
+        ;;
     }
     return true;
 }

@@ -54,27 +54,28 @@ class FeatureCompareBranchesResult(object):
 class SizeCompareBranches(object):
     '''script to build and compare branches using elf_diff'''
 
-    def __init__(self,
-                 branch=None,
-                 master_branch="master",
-                 board=["MatekF405-Wing"],
-                 vehicle=["plane"],
-                 bin_dir=None,
-                 run_elf_diff=True,
-                 all_vehicles=False,
-                 exclude_board_glob=[],
-                 all_boards=False,
-                 use_merge_base=True,
-                 waf_consistent_builds=True,
-                 show_empty=True,
-                 show_unchanged=True,
-                 extra_hwdef=[],
-                 extra_hwdef_branch=[],
-                 extra_hwdef_master=[],
-                 parallel_copies=None,
-                 jobs=None,
-                 features=False,
-                 ):
+    def __init__(
+        self,
+        branch=None,
+        master_branch="master",
+        board=["MatekF405-Wing"],
+        vehicle=["plane"],
+        bin_dir=None,
+        run_elf_diff=True,
+        all_vehicles=False,
+        exclude_board_glob=[],
+        all_boards=False,
+        use_merge_base=True,
+        waf_consistent_builds=True,
+        show_empty=True,
+        show_unchanged=True,
+        extra_hwdef=[],
+        extra_hwdef_branch=[],
+        extra_hwdef_master=[],
+        parallel_copies=None,
+        jobs=None,
+        features=False,
+    ):
 
         if branch is None:
             branch = self.find_current_git_branch_or_sha1()
@@ -104,14 +105,14 @@ class SizeCompareBranches(object):
 
         # map from vehicle names to binary names
         self.vehicle_map = {
-            "rover"     : "ardurover",
-            "copter"    : "arducopter",
-            "plane"     : "arduplane",
-            "sub"       : "ardusub",
-            "heli"      : "arducopter-heli",
-            "blimp"     : "blimp",
-            "antennatracker" : "antennatracker",
-            "AP_Periph" : "AP_Periph",
+            "rover": "ardurover",
+            "copter": "arducopter",
+            "plane": "arduplane",
+            "sub": "ardusub",
+            "heli": "arducopter-heli",
+            "blimp": "blimp",
+            "antennatracker": "antennatracker",
+            "AP_Periph": "AP_Periph",
             "bootloader": "AP_Bootloader",
             "iofirmware": "iofirmware_highpolh",  # FIXME: lowpolh?
         }
@@ -146,58 +147,61 @@ class SizeCompareBranches(object):
 
         # some boards we don't have a -bl.dat for, so skip them.
         # TODO: find a way to get this information from board_list:
-        self.bootloader_blacklist = set([
-            'CubeOrange-SimOnHardWare',
-            'CubeOrangePlus-SimOnHardWare',
-            'CubeRedSecondary-IO',
-            'fmuv2',
-            'fmuv3-bdshot',
-            'iomcu',
-            'iomcu-dshot',
-            'iomcu-f103',
-            'iomcu-f103-dshot',
-            'iomcu-f103-8MHz-dshot',
-            'iomcu_f103_8MHz',
-            'luminousbee4',
-            'skyviper-v2450',
-            'skyviper-f412-rev1',
-            'skyviper-journey',
-            'Pixhawk1-1M-bdshot',
-            'Pixhawk1-bdshot',
-            'SITL_arm_linux_gnueabihf',
-            'RADIX2HD',
-            'canzero',
-            'CUAV-Pixhack-v3',  # uses USE_BOOTLOADER_FROM_BOARD
-            'kha_eth',  # no hwdef-bl.dat
-            'TBS-L431-Airspeed',  # uses USE_BOOTLOADER_FROM_BOARD
-            'TBS-L431-BattMon',  # uses USE_BOOTLOADER_FROM_BOARD
-            'TBS-L431-CurrMon',  # uses USE_BOOTLOADER_FROM_BOARD
-            'TBS-L431-PWM',  # uses USE_BOOTLOADER_FROM_BOARD
-            'ARKV6X-bdshot',  # uses USE_BOOTLOADER_FROM_BOARD
-
-            'MatekL431-ADSB',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-Airspeed',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-APDTelem',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-AUAV',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-BatteryTag',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-BattMon',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-bdshot',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-DShot',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-EFI',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-GPS',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-HWTelem',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-MagHiRes',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-Periph',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-Proximity',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-Rangefinder',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-RC',  # uses USE_BOOTLOADER_FROM_BOARD
-            'MatekL431-Serial',  # uses USE_BOOTLOADER_FROM_BOARD
-        ])
+        self.bootloader_blacklist = set(
+            [
+                'CubeOrange-SimOnHardWare',
+                'CubeOrangePlus-SimOnHardWare',
+                'CubeRedSecondary-IO',
+                'fmuv2',
+                'fmuv3-bdshot',
+                'iomcu',
+                'iomcu-dshot',
+                'iomcu-f103',
+                'iomcu-f103-dshot',
+                'iomcu-f103-8MHz-dshot',
+                'iomcu_f103_8MHz',
+                'luminousbee4',
+                'skyviper-v2450',
+                'skyviper-f412-rev1',
+                'skyviper-journey',
+                'Pixhawk1-1M-bdshot',
+                'Pixhawk1-bdshot',
+                'SITL_arm_linux_gnueabihf',
+                'RADIX2HD',
+                'canzero',
+                'CUAV-Pixhack-v3',  # uses USE_BOOTLOADER_FROM_BOARD
+                'kha_eth',  # no hwdef-bl.dat
+                'TBS-L431-Airspeed',  # uses USE_BOOTLOADER_FROM_BOARD
+                'TBS-L431-BattMon',  # uses USE_BOOTLOADER_FROM_BOARD
+                'TBS-L431-CurrMon',  # uses USE_BOOTLOADER_FROM_BOARD
+                'TBS-L431-PWM',  # uses USE_BOOTLOADER_FROM_BOARD
+                'ARKV6X-bdshot',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-ADSB',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-Airspeed',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-APDTelem',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-AUAV',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-BatteryTag',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-BattMon',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-bdshot',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-DShot',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-EFI',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-GPS',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-HWTelem',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-MagHiRes',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-Periph',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-Proximity',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-Rangefinder',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-RC',  # uses USE_BOOTLOADER_FROM_BOARD
+                'MatekL431-Serial',  # uses USE_BOOTLOADER_FROM_BOARD
+            ]
+        )
 
         # blacklist all linux boards for bootloader build:
         self.bootloader_blacklist.update(self.linux_board_names())
         # ... and esp32 boards:
         self.bootloader_blacklist.update(self.esp32_board_names())
+        # ... and BVF boards:
+        self.bootloader_blacklist.update(self.bvf_board_names())
 
     def linux_board_names(self):
         '''return a list of all Linux board names; FIXME: get this dynamically'''
@@ -244,6 +248,11 @@ class SizeCompareBranches(object):
             'esp32diy',
         ]
 
+    def bvf_board_names(self):
+        return [
+            'bvf',
+        ]
+
     def find_bin_dir(self, toolchain_prefix="arm-none-eabi-"):
         '''attempt to find where the arm-none-eabi tools are'''
         binary = shutil.which(toolchain_prefix + "g++")
@@ -253,7 +262,9 @@ class SizeCompareBranches(object):
 
     # vast amounts of stuff copied into here from build_binaries.py
 
-    def run_program(self, prefix, cmd_list, show_output=True, env=None, show_output_on_error=True, show_command=None, cwd="."):
+    def run_program(
+        self, prefix, cmd_list, show_output=True, env=None, show_output_on_error=True, show_command=None, cwd="."
+    ):
         if show_command is None:
             show_command = True
 
@@ -266,13 +277,8 @@ class SizeCompareBranches(object):
             self.progress(command_debug)
 
         p = subprocess.Popen(
-            cmd_list,
-            stdin=None,
-            stdout=subprocess.PIPE,
-            close_fds=True,
-            stderr=subprocess.STDOUT,
-            cwd=cwd,
-            env=env)
+            cmd_list, stdin=None, stdout=subprocess.PIPE, close_fds=True, stderr=subprocess.STDOUT, cwd=cwd, env=env
+        )
         output = ""
         while True:
             x = p.stdout.readline()
@@ -284,7 +290,7 @@ class SizeCompareBranches(object):
                 time.sleep(0.1)
                 continue
             x = bytearray(x)
-            x = filter(lambda x : chr(x) in string.printable, x)
+            x = filter(lambda x: chr(x) in string.printable, x)
             x = "".join([chr(c) for c in x])
             output += x
             process_failure_content += x
@@ -298,16 +304,14 @@ class SizeCompareBranches(object):
                 # we were told not to show output, but we just
                 # failed... so show output...
                 print(output)
-            self.progress("Process failed (%s)" %
-                          str(returncode))
+            self.progress("Process failed (%s)" % str(returncode))
             try:
                 path = pathlib.Path(self.tmpdir, f"process-failure-{int(time.time())}")
                 path.write_text(process_failure_content)
                 self.progress("Wrote process failure file (%s)" % path)
             except Exception:
                 self.progress("Writing process failure file failed")
-            raise subprocess.CalledProcessError(
-                returncode, cmd_list)
+            raise subprocess.CalledProcessError(returncode, cmd_list)
         return output
 
     def find_current_git_branch_or_sha1(self):
@@ -342,7 +346,7 @@ class SizeCompareBranches(object):
             "GIT_VERSION_EXTENDED": "0123456789abcdef",
             "GIT_VERSION_INT": "15",
         }
-        for (n, v) in consistent_build_envs.items():
+        for n, v in consistent_build_envs.items():
             os.environ[n] = v
 
         if os.path.exists("waf"):
@@ -411,7 +415,9 @@ class SizeCompareBranches(object):
             if not self.boards_by_name[board].is_ap_periph:
                 # hopefully temporary hack so you can build bootloader
                 # after building other vehicles without a clean:
-                dsdl_generated_path = os.path.join('build', board, "modules", "DroneCAN", "libcanard", "dsdlc_generated")
+                dsdl_generated_path = os.path.join(
+                    'build', board, "modules", "DroneCAN", "libcanard", "dsdlc_generated"
+                )
                 self.progress("HACK: Removing (%s)" % dsdl_generated_path)
                 if source_dir is not None:
                     dsdl_generated_path = os.path.join(source_dir, dsdl_generated_path)
@@ -443,13 +449,7 @@ class SizeCompareBranches(object):
     def parallel_thread_main(self, thread_number):
         # initialisation; make a copy of the source directory
         my_source_dir = os.path.join(self.tmpdir, f"thread-{thread_number}-source")
-        self.run_program("rsync", [
-            "rsync",
-            "--exclude=build/",
-            "-ap",
-            "./",
-            my_source_dir
-        ])
+        self.run_program("rsync", ["rsync", "--exclude=build/", "-ap", "./", my_source_dir])
 
         while True:
             try:
@@ -511,8 +511,9 @@ class SizeCompareBranches(object):
                     new_threads.append(thread)
             threads = new_threads
             self.progress(
-                f"remaining-tasks={len(self.parallel_tasks)} " +
-                f"failed-threads={len(self.failure_exceptions)} elapsed={int(time.time() - tstart)}s")  # noqa
+                f"remaining-tasks={len(self.parallel_tasks)} "
+                + f"failed-threads={len(self.failure_exceptions)} elapsed={int(time.time() - tstart)}s"
+            )  # noqa
 
             # write out a progress CSV:
             task_results = []
@@ -534,21 +535,22 @@ class SizeCompareBranches(object):
         for ex in self.failure_exceptions:
             print("Thread failure: %s" % str(ex))
 
-    class Task():
-        def __init__(self,
-                     board: str,
-                     commitish: str,
-                     outdir: str,
-                     vehicles_to_build: str,
-                     extra_hwdef: str = None,
-                     toolchain: str = None,
-                     ) -> None:
+    class Task:
+        def __init__(
+            self,
+            board: str,
+            commitish: str,
+            outdir: str,
+            vehicles_to_build: str,
+            extra_hwdef: str = None,
+            toolchain: str = None,
+        ) -> None:
             self.board = board
             self.commitish = commitish
             self.outdir = outdir
             self.vehicles_to_build = vehicles_to_build
             self.extra_hwdef_file = extra_hwdef
-            self.toolchain : str = toolchain
+            self.toolchain: str = toolchain
 
         def __str__(self):
             return f"Task({self.board}, {self.commitish}, {self.outdir}, {self.vehicles_to_build}, {self.extra_hwdef_file} {self.toolchain})"  # NOQA:E501
@@ -572,23 +574,27 @@ class SizeCompareBranches(object):
             vehicles_to_build = self.vehicles_to_build_for_board_info(board_info)
 
             outdir_1 = os.path.join(tmpdir, "out-master-%s" % (board,))
-            tasks.append(SizeCompareBranches.Task(
-                board,
-                self.master_commit,
-                outdir_1,
-                vehicles_to_build,
-                extra_hwdef=self.extra_hwdef_master,
-                toolchain=board_info.toolchain,
-            ))
+            tasks.append(
+                SizeCompareBranches.Task(
+                    board,
+                    self.master_commit,
+                    outdir_1,
+                    vehicles_to_build,
+                    extra_hwdef=self.extra_hwdef_master,
+                    toolchain=board_info.toolchain,
+                )
+            )
             outdir_2 = os.path.join(tmpdir, "out-branch-%s" % (board,))
-            tasks.append(SizeCompareBranches.Task(
-                board,
-                self.branch,
-                outdir_2,
-                vehicles_to_build,
-                extra_hwdef=self.extra_hwdef_branch,
-                toolchain=board_info.toolchain,
-            ))
+            tasks.append(
+                SizeCompareBranches.Task(
+                    board,
+                    self.branch,
+                    outdir_2,
+                    vehicles_to_build,
+                    extra_hwdef=self.extra_hwdef_branch,
+                    toolchain=board_info.toolchain,
+                )
+            )
         self.tasks = tasks
 
         if self.parallel_copies is not None:
@@ -636,32 +642,40 @@ class SizeCompareBranches(object):
             elf_diff_commandline = [
                 "time",
                 "python3",
-                "-m", "elf_diff",
-                "--bin_dir", self.bin_dir,
+                "-m",
+                "elf_diff",
+                "--bin_dir",
+                self.bin_dir,
                 f'--bin_prefix={toolchain}',
-                "--old_alias", "%s %s" % (master_branch, elf_filename),
-                "--new_alias", "%s %s" % (branch, elf_filename),
-                "--html_dir", "ELF_DIFF_%s_%s" % (board, vehicle_name),
+                "--old_alias",
+                "%s %s" % (master_branch, elf_filename),
+                "--new_alias",
+                "%s %s" % (branch, elf_filename),
+                "--html_dir",
+                "ELF_DIFF_%s_%s" % (board, vehicle_name),
             ]
 
             try:
                 master_source_prefix = master_vehicle["source_path"]
                 branch_source_prefix = branch_vehicle["source_path"]
-                elf_diff_commandline.extend([
-                    "--old_source_prefix", master_source_prefix,
-                    "--new_source_prefix", branch_source_prefix,
-                ])
+                elf_diff_commandline.extend(
+                    [
+                        "--old_source_prefix",
+                        master_source_prefix,
+                        "--new_source_prefix",
+                        branch_source_prefix,
+                    ]
+                )
             except KeyError:
                 pass
 
-            elf_diff_commandline.extend([
-                os.path.join(master_elf_dir, elf_filename),
-                os.path.join(new_elf_dir, elf_filename)
-            ])
+            elf_diff_commandline.extend(
+                [os.path.join(master_elf_dir, elf_filename), os.path.join(new_elf_dir, elf_filename)]
+            )
 
             self.run_program("SCB", elf_diff_commandline)
 
-    def pairs_from_task_results(self, task_results : list):
+    def pairs_from_task_results(self, task_results: list):
         pairs = {}
         for res in task_results:
             board = res.board
@@ -741,11 +755,11 @@ class SizeCompareBranches(object):
                 line.append(str(cell_value))
             # do not add to ret value if we're not showing empty results:
             if not self.show_empty:
-                if len(list(filter(lambda x : x != "", line[1:]))) == 0:
+                if len(list(filter(lambda x: x != "", line[1:]))) == 0:
                     continue
             # do not add to ret value if all output binaries are identical:
             if not self.show_unchanged:
-                starcount = len(list(filter(lambda x : x == "*", line[1:])))
+                starcount = len(list(filter(lambda x: x == "*", line[1:])))
                 if len(line[1:]) == starcount:
                     continue
             ret += ",".join(line) + "\n"
@@ -760,7 +774,7 @@ class SizeCompareBranches(object):
         extra_hwdefs = []
         extra_hwdefs.extend(self.extra_hwdef)
         extra_hwdefs.extend(more)
-        extra_hwdefs = list(filter(lambda x : x is not None, extra_hwdefs))
+        extra_hwdefs = list(filter(lambda x: x is not None, extra_hwdefs))
         if len(extra_hwdefs) == 0:
             return None
 
@@ -790,7 +804,7 @@ class SizeCompareBranches(object):
             jobs=jobs,
         )
 
-    class Result():
+    class Result:
         def __init__(self, board, branch, toolchain=None):
             self.board = board
             self.branch = branch
@@ -856,10 +870,11 @@ class SizeCompareBranches(object):
 
     def get_features(self, path):
         from extract_features import ExtractFeatures
+
         x = ExtractFeatures(path)
         return x.extract()
 
-    def compare_results_features(self, result_master : Result, result_branch : Result):
+    def compare_results_features(self, result_master: Result, result_branch: Result):
         ret = {}
         for vehicle in result_master.vehicle.keys():
             # check for the difference in size (and identicality)
@@ -952,76 +967,58 @@ class SizeCompareBranches(object):
 
 def main():
     parser = optparse.OptionParser("size_compare_branches.py")
-    parser.add_option("",
-                      "--elf-diff",
-                      action="store_true",
-                      default=False,
-                      help="run elf_diff on output files")
-    parser.add_option("",
-                      "--master-branch",
-                      type="string",
-                      default="master",
-                      help="master branch to use")
-    parser.add_option("",
-                      "--no-merge-base",
-                      action="store_true",
-                      default=False,
-                      help="do not use the merge-base for testing, do a direct comparison between branches")
-    parser.add_option("",
-                      "--no-waf-consistent-builds",
-                      action="store_true",
-                      default=False,
-                      help="do not use the --consistent-builds waf command-line option (for older branches)")
-    parser.add_option("",
-                      "--branch",
-                      type="string",
-                      default=None,
-                      help="branch to compare")
-    parser.add_option("",
-                      "--vehicle",
-                      action='append',
-                      default=[],
-                      help="vehicle to build for")
-    parser.add_option("",
-                      "--show-empty",
-                      action='store_true',
-                      default=False,
-                      help="Show result lines even if no builds were done for the board")
-    parser.add_option("",
-                      "--hide-unchanged",
-                      action='store_true',
-                      default=False,
-                      help="Hide binary-size-change results for any board where output binary is unchanged")
-    parser.add_option("",
-                      "--board",
-                      action='append',
-                      default=[],
-                      help="board to build for")
-    parser.add_option("",
-                      "--extra-hwdef",
-                      default=[],
-                      action="append",
-                      help="configure with this extra hwdef file")
-    parser.add_option("",
-                      "--extra-hwdef-branch",
-                      default=[],
-                      action="append",
-                      help="configure with this extra hwdef file only on new branch")
-    parser.add_option("",
-                      "--extra-hwdef-master",
-                      default=[],
-                      action="append",
-                      help="configure with this extra hwdef file only on merge/master branch")
-    parser.add_option("",
-                      "--all-boards",
-                      action='store_true',
-                      default=False,
-                      help="Build all boards")
-    parser.add_option("",
-                      "--exclude-board-glob",
-                      default=[],
-                      action="append",
-                      help="exclude any board which matches this pattern")
+    parser.add_option("", "--elf-diff", action="store_true", default=False, help="run elf_diff on output files")
+    parser.add_option("", "--master-branch", type="string", default="master", help="master branch to use")
+    parser.add_option(
+        "",
+        "--no-merge-base",
+        action="store_true",
+        default=False,
+        help="do not use the merge-base for testing, do a direct comparison between branches",
+    )
+    parser.add_option(
+        "",
+        "--no-waf-consistent-builds",
+        action="store_true",
+        default=False,
+        help="do not use the --consistent-builds waf command-line option (for older branches)",
+    )
+    parser.add_option("", "--branch", type="string", default=None, help="branch to compare")
+    parser.add_option("", "--vehicle", action='append', default=[], help="vehicle to build for")
+    parser.add_option(
+        "",
+        "--show-empty",
+        action='store_true',
+        default=False,
+        help="Show result lines even if no builds were done for the board",
+    )
+    parser.add_option(
+        "",
+        "--hide-unchanged",
+        action='store_true',
+        default=False,
+        help="Hide binary-size-change results for any board where output binary is unchanged",
+    )
+    parser.add_option("", "--board", action='append', default=[], help="board to build for")
+    parser.add_option("", "--extra-hwdef", default=[], action="append", help="configure with this extra hwdef file")
+    parser.add_option(
+        "",
+        "--extra-hwdef-branch",
+        default=[],
+        action="append",
+        help="configure with this extra hwdef file only on new branch",
+    )
+    parser.add_option(
+        "",
+        "--extra-hwdef-master",
+        default=[],
+        action="append",
+        help="configure with this extra hwdef file only on merge/master branch",
+    )
+    parser.add_option("", "--all-boards", action='store_true', default=False, help="Build all boards")
+    parser.add_option(
+        "", "--exclude-board-glob", default=[], action="append", help="exclude any board which matches this pattern"
+    )
     parser.add_option(
         "",
         "--features",
@@ -1029,21 +1026,21 @@ def main():
         action="store_true",
         help="compare features",
     )
-    parser.add_option("",
-                      "--all-vehicles",
-                      action='store_true',
-                      default=False,
-                      help="Build all vehicles")
-    parser.add_option("",
-                      "--parallel-copies",
-                      type=int,
-                      default=None,
-                      help="Copy source dir this many times, build from those copies in parallel")
-    parser.add_option("-j",
-                      "--jobs",
-                      type=int,
-                      default=None,
-                      help="Passed to waf configure -j; number of build jobs.  If running with --parallel-copies, this is divided by the number of remaining threads before being passed.")  # noqa
+    parser.add_option("", "--all-vehicles", action='store_true', default=False, help="Build all vehicles")
+    parser.add_option(
+        "",
+        "--parallel-copies",
+        type=int,
+        default=None,
+        help="Copy source dir this many times, build from those copies in parallel",
+    )
+    parser.add_option(
+        "-j",
+        "--jobs",
+        type=int,
+        default=None,
+        help="Passed to waf configure -j; number of build jobs.  If running with --parallel-copies, this is divided by the number of remaining threads before being passed.",
+    )  # noqa
     cmd_opts, cmd_args = parser.parse_args()
 
     vehicle = []

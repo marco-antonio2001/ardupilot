@@ -1,0 +1,81 @@
+#pragma once
+
+#define HAL_BOARD_NAME "BVF"
+#define HAL_CPU_CLASS HAL_CPU_CLASS_150
+#define HAL_MEM_CLASS HAL_MEM_CLASS_192
+#ifndef HAL_STORAGE_SIZE
+#define HAL_STORAGE_SIZE            8192
+#endif
+#define HAL_STORAGE_SIZE_AVAILABLE  HAL_STORAGE_SIZE
+#define HAL_INS_DEFAULT HAL_INS_NONE
+#define CONFIG_HAL_BOARD_SUBTYPE HAL_BOARD_SUBTYPE_BVF
+
+#ifndef HAL_PROGRAM_SIZE_LIMIT_KB
+#define HAL_PROGRAM_SIZE_LIMIT_KB 2048
+#endif
+
+#define HAL_HAVE_BOARD_VOLTAGE 1
+#define HAL_HAVE_SERVO_VOLTAGE 0
+#define HAL_HAVE_SAFETY_SWITCH 1
+
+#define AP_SDCARD_STORAGE_ENABLED 0
+#define AP_FILESYSTEM_FATFS_ENABLED 0
+#define AP_FILESYSTEM_MISSION_ENABLED 0
+
+#ifndef HAL_BOARD_STATE_DIRECTORY
+#define HAL_BOARD_STATE_DIRECTORY "/SDCARD/APM"
+#endif
+
+#ifndef HAL_BOARD_LOG_DIRECTORY
+#define HAL_BOARD_LOG_DIRECTORY HAL_BOARD_STATE_DIRECTORY "/LOGS"
+#endif
+
+#ifndef HAL_BOARD_TERRAIN_DIRECTORY
+#define HAL_BOARD_TERRAIN_DIRECTORY HAL_BOARD_STATE_DIRECTORY "/TERRAIN"
+#endif
+
+#ifndef HAL_BOARD_STORAGE_DIRECTORY
+#define HAL_BOARD_STORAGE_DIRECTORY HAL_BOARD_STATE_DIRECTORY "/STORAGE"
+#endif
+
+#define AP_MATH_ALLOW_DOUBLE_FUNCTIONS 1
+
+
+// disble temp cal of gyros by default
+#define HAL_INS_TEMPERATURE_CAL_ENABLE 0
+
+//turn off a bunch of advanced plane scheduler table things. see Plane.cpp
+#define AP_ADVANCEDFAILSAFE_ENABLED 0
+#define AP_ICENGINE_ENABLED 0
+#define AP_OPTICALFLOW_ENABLED 0
+#define AP_RPM_ENABLED 0
+#define AP_AIRSPEED_AUTOCAL_ENABLE 0
+#define HAL_MOUNT_ENABLED 0
+#define AP_CAMERA_ENABLED 0
+#define HAL_SOARING_ENABLED 0
+#define AP_TERRAIN_AVAILABLE 0
+#define HAL_ADSB_ENABLED 0
+#define HAL_BUTTON_ENABLED 0 
+#define AP_GRIPPER_ENABLED 0
+#define AP_LANDINGGEAR_ENABLED 0
+
+// disable avoid-fence-follow in copter, these all kinda need each other, so its all or none.
+#define AP_AVOIDANCE_ENABLED 0
+#define AP_FENCE_ENABLED 0
+#define MODE_FOLLOW_ENABLED 0
+#define AP_OAPATHPLANNER_ENABLED 0
+
+
+// other big things..
+#define HAL_QUADPLANE_ENABLED 0
+#define HAL_GYROFFT_ENABLED 0
+
+#ifdef __cplusplus
+#include <AP_HAL_BVF/Semaphores.h>
+#define HAL_Semaphore BVF::Semaphore
+#define HAL_BinarySemaphore BVF::BinarySemaphore
+#endif
+
+
+#define IRAM_ATTR __RAMFUNC__ 
+#define HAL_DISABLE_ADC_DRIVER 0
