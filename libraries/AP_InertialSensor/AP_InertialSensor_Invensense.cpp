@@ -606,6 +606,8 @@ bool AP_InertialSensor_Invensense::_accumulate(uint8_t *samples, uint8_t n_sampl
         }
         float temp = t2 * temp_sensitivity + temp_zero;
         
+        //debug("marco 1 IMU[%u] %d %d", accel_instance, _raw_temp, t2);
+        
         gyro = Vector3f(int16_val(data, 5),
                         int16_val(data, 4),
                         -int16_val(data, 6));
@@ -656,6 +658,7 @@ bool AP_InertialSensor_Invensense::_accumulate_sensor_rate_sampling(uint8_t *sam
             break;
         }
         tsum += t2;
+        debug("marco 2 IMU[%u] %d %d", accel_instance, _raw_temp, t2);
 
         if (_accum.gyro_count % _gyro_to_accel_sample_ratio == 0) {
             // accel data is at 4kHz or 1kHz

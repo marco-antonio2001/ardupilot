@@ -31,6 +31,7 @@
 #include "RCInput_RCProtocol.h"
 #include "RCOutput_AioPRU.h"
 #include "RCOutput_Bebop.h"
+#include "RCOutput_BVF.h"
 #include "RCOutput_Disco.h"
 #include "RCOutput_Multi.h"
 #include "RCOutput_PCA9685.h"
@@ -135,6 +136,8 @@ static GPIO_Navigator gpioDriver;
 static GPIO_RPI gpioDriver;
 #elif HAL_LINUX_GPIO_SYSFS_ENABLED
 static GPIO_Sysfs gpioDriver;
+#elif HAL_LINUX_GPIO_BVF_ENABLED
+static GPIO_BVF gpioDriver;
 #else
 static Empty::GPIO gpioDriver;
 #endif
@@ -219,6 +222,9 @@ static ap::RCOutput_Tap rcoutDriver;
 static RCOutput_Sysfs rcoutDriver(0, 0, 15);
 #elif CONFIG_HAL_BOARD_SUBTYPE == HAL_BOARD_SUBTYPE_LINUX_RST_ZYNQ
 static RCOutput_Sysfs rcoutDriver(0, 0, 8);
+#elif CONFIG_HAL_BOARD_SUBTYPE == HAL_BOARD_SUBTYPE_LINUX_BVF
+static RCOutput_BVF rcoutDriver;
+//static RCOutput_BVF rcoutDriver; //maybe an issue?
 #elif  CONFIG_HAL_BOARD_SUBTYPE == HAL_BOARD_SUBTYPE_LINUX_OBAL_V1
 static RCOutput_PCA9685 rcoutDriver(i2c_mgr_instance.get_device_ptr(1, PCA9685_PRIMARY_ADDRESS), 0, 0, RPI_GPIO_<17>());
 #elif CONFIG_HAL_BOARD_SUBTYPE == HAL_BOARD_SUBTYPE_LINUX_CANZERO

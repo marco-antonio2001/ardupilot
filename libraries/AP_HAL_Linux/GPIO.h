@@ -24,6 +24,8 @@ private:
 #include "GPIO_BBB.h"
 #elif HAL_LINUX_GPIO_NAVIGATOR_ENABLED
 #include "GPIO_Navigator.h"
+#elif HAL_LINUX_GPIO_BVF_ENABLED
+#include "GPIO_BVF.h"
 #elif HAL_LINUX_GPIO_RPI_ENABLED
 #include "GPIO_RPI.h"
 #elif HAL_LINUX_GPIO_NAVIO_ENABLED
